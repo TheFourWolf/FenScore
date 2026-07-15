@@ -14,7 +14,7 @@ The project is developed in **Kotlin** for **Android** and is intended to remain
 
 ## Future Improvements
 Planned improvements for future versions include:
-- Support for all fencing weapons (foil, épée, sabre)
+- Support for all fencing weapons
 - Support for team competitions
 - Export and sharing of match results
 - iOS version support
