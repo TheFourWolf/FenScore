@@ -22,7 +22,7 @@ Planned improvements for future versions include:
 ## Installation
 
 ```bash
-git clone https://github.com/tonpseudo/MonProjet.git
+git clone https://github.com/TheFourWolf/escrime_score.git
 ```
 
 ## License
