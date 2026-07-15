@@ -23,3 +23,8 @@ Planned improvements for future versions include:
 
 ```bash
 git clone https://github.com/tonpseudo/MonProjet.git
+```
+
+## License
+
+This project is licensed under the Apache License 2.0 - see the [LICENSE.md](LICENSE.md) file for details.
