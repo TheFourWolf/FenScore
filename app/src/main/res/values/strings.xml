@@ -15,21 +15,21 @@
   -->
 
 <resources>
-    <string name="app_name">escrime_score</string>
-    <string name="icon_weapon">⚔</string>
-    <string name="icon_menu">⋮</string>
-    <string name="period_default">Période 1</string>
-    <string name="timer_default">03:00</string>
-    <string name="btn_start">START</string>
-    <string name="label_left">Rouge</string>
-    <string name="label_right">Vert</string>
-    <string name="priority_left">Priorité ━━━━━━━━▶</string>
-    <string name="priority_right">◀━━━━━━━━ Priorité</string>
+    <string name="app_name" translatable="false">escrime_score</string>
+    <string name="icon_weapon" translatable="false">⚔</string>
+    <string name="icon_menu" translatable="false">⋮</string>
+    <string name="period_default">Period</string>
+    <string name="timer_default">00:00</string>
+    <string name="btn_start" translatable="false">START</string>
+    <string name="label_left">Red</string>
+    <string name="label_right">Green</string>
+    <string name="priority_left">Priority ━━━━━━━━▶</string>
+    <string name="priority_right">◀━━━━━━━━ Priority</string>
     <string name="score_default">0</string>
-    <string name="btn_minus">—</string>
-    <string name="btn_plus">+</string>
-    <string name="card_white">White\nCard</string>
-    <string name="card_yellow">Yellow\nCard</string>
+    <string name="btn_minus" translatable="false">—</string>
+    <string name="btn_plus" translatable="false">+</string>
+    <string name="card_white">White Card</string>
+    <string name="card_yellow">Yellow Card</string>
     <string name="card_red">Red\nCard</string>
     <string name="card_black">Black\nCard</string>
 </resources>
