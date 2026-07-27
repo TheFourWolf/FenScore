@@ -23,27 +23,41 @@
     android:background="#EDEDED"
     tools:context=".MainActivity">
 
-    <!-- ===== Barre de titre ===== -->
-
     <TextView
-        android:id="@+id/tvPeriode"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:id="@+id/btnWeapon"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:layout_marginStart="12dp"
         android:layout_marginTop="12dp"
-        android:background="@drawable/bg_box"
-        android:padding="14dp"
-        android:text="Période 1"
-        android:textAlignment="center"
-        android:textColor="#000000"
+        android:background="@drawable/bg_circle_outline"
+        android:gravity="center"
+        android:text="@string/icon_weapon"
+        android:textColor="#555555"
         android:textSize="20sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@id/btnMenu"
-        app:layout_constraintEnd_toStartOf="@id/btnMenu"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
 
-    <!-- Ouvre un PopupMenu avec les presets timer (Reset / 0:0 / 3 min / 1 min / 2 min) -->
+    <TextView
+        android:id="@+id/tvPeriod"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_box"
+        android:gravity="center"
+        android:text="@string/period_default"
+        android:textColor="#000000"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:padding="14dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btnWeapon"
+        app:layout_constraintEnd_toStartOf="@id/btnMenu"
+        app:layout_constraintBottom_toBottomOf="@id/btnMenu"/>
+
     <TextView
         android:id="@+id/btnMenu"
         android:layout_width="48dp"
@@ -52,7 +66,7 @@
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_circle_outline"
         android:gravity="center"
-        android:text="⌄"
+        android:text="@string/icon_menu"
         android:textColor="#555555"
         android:textSize="22sp"
         android:textStyle="bold"
@@ -60,8 +74,6 @@
         android:focusable="true"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-
-    <!-- ===== Timer ===== -->
 
     <TextView
         android:id="@+id/tvTimer"
@@ -72,25 +84,22 @@
         android:background="@drawable/bg_box"
         android:gravity="center"
         android:padding="16dp"
-        android:text="03:00"
+        android:text="@string/timer_default"
         android:textColor="#000000"
         android:textSize="64sp"
         android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/tvPeriode"
+        app:layout_constraintTop_toBottomOf="@id/tvPeriod"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- ===== Start / Stop (remonté juste sous le timer) ===== -->
-    <!-- Vert = @drawable/bg_start_green (état START), Rouge = @drawable/bg_start_red (état STOP) à changer en code -->
-
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btnStartStop"
-        android:layout_width="389dp"
-        android:layout_height="123dp"
+        android:layout_width="392dp"
+        android:layout_height="130dp"
         android:layout_marginHorizontal="12dp"
         android:layout_marginTop="12dp"
         android:background="@drawable/bg_start_green"
-        android:text="START"
+        android:text="@string/btn_start"
         android:textAllCaps="false"
         android:textColor="#000000"
         android:textSize="22sp"
@@ -99,295 +108,328 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvTimer" />
 
-    <!-- ===== Rangée de boutons − + + − ===== -->
-
-    <!-- ===== Tableau de score, avec cases individuelles bordées ===== -->
-
-    <!-- ===== Cartons déjà donnés, sous le score de chaque côté ===== -->
-
     <LinearLayout
-        android:id="@+id/layoutScore"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:id="@+id/layoutScoreboard"
+        android:layout_width="392dp"
+        android:layout_height="276dp"
         android:layout_marginHorizontal="12dp"
-        android:layout_marginTop="24dp"
-        android:orientation="horizontal"
-        android:weightSum="4"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/scoreBox">
-
-        <Button
-            android:id="@+id/btnRemoveRight"
-            android:layout_width="0dp"
-            android:layout_height="55dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_cell"
-            android:text="—"
-            android:textColor="#B00020"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnAddRight"
-            android:layout_width="0dp"
-            android:layout_height="55dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_cell"
-            android:text="+"
-            android:textColor="#0A7A0A"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnAddLeft"
-            android:layout_width="0dp"
-            android:layout_height="55dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_cell"
-            android:text="+"
-            android:textColor="#0A7A0A"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-        <Button
-            android:id="@+id/btnRemoveLeft"
-            android:layout_width="0dp"
-            android:layout_height="55dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_cell"
-            android:text="—"
-            android:textColor="#B00020"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/scoreBox"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="12dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="12dp"
         android:background="@drawable/bg_box"
-        android:gravity="center_vertical"
+        android:baselineAligned="false"
         android:orientation="horizontal"
-        android:padding="16dp"
+        android:paddingVertical="16dp"
+        android:weightSum="2"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btnStartStop">
+        app:layout_constraintTop_toBottomOf="@id/btnStartStop">
 
-        <!-- Priorité gauche : gris par défaut, actif = fond coloré (géré en code) -->
-        <TextView
-            android:id="@+id/tvPrioriteRouge"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:background="@drawable/bg_priority_box"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="P"
-            android:textColor="#999999"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
-        <View
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
-
-        <TextView
-            android:id="@+id/tvScoreRouge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_priority_box"
+            android:layout_height="245dp"
+            android:layout_weight="1"
             android:gravity="center"
-            android:minWidth="70dp"
-            android:paddingVertical="8dp"
-            android:text="0"
-            android:textColor="#FF3B30"
-            android:textSize="60sp"
-            android:textStyle="bold" />
+            android:orientation="vertical">
 
-        <View
-            android:layout_width="18dp"
-            android:layout_height="60dp"
-            android:layout_marginHorizontal="6dp"
-            android:background="@drawable/bg_priority_box" />
+            <TextView
+                android:id="@+id/tvLabelLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_left"
+                android:textColor="#000000"
+                android:textSize="20sp"
+                android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvScoreVert"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_priority_box"
-            android:gravity="center"
-            android:minWidth="70dp"
-            android:paddingVertical="8dp"
-            android:text="0"
-            android:textColor="#34C759"
-            android:textSize="60sp"
-            android:textStyle="bold" />
+            <LinearLayout
+                android:id="@+id/layoutCardsGivenLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:baselineAligned="false"
+                android:gravity="center"
+                android:orientation="horizontal">
 
-        <View
+                <View
+                    android:id="@+id/cardLeftWhite"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:background="@drawable/bg_priority_box"
+                    android:visibility="gone" />
+
+                <View
+                    android:id="@+id/cardLeftYellow"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="3dp"
+                    android:background="#FFEB3B"
+                    android:visibility="gone" />
+
+                <View
+                    android:id="@+id/cardLeftRed"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="3dp"
+                    android:background="#F44336"
+                    android:visibility="gone" />
+
+                <View
+                    android:id="@+id/cardLeftBlack"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="3dp"
+                    android:background="#000000"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvPriorityLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="6dp"
+                android:text="@string/priority_left"
+                android:textColor="#999999"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvScoreLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_score_hint"
+                android:foreground="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minWidth="90dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="4dp"
+                android:text="@string/score_default"
+                android:textColor="#FF3B30"
+                android:textSize="56sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnRemoveLeft"
+                    android:layout_width="52dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_cell"
+                    android:text="@string/btn_minus"
+                    android:textColor="#B00020"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnAddLeft"
+                    android:layout_width="52dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="-1.5dp"
+                    android:background="@drawable/bg_cell"
+                    android:text="@string/btn_plus"
+                    android:textColor="#0A7A0A"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
-
-        <!-- Priorité droite -->
-        <TextView
-            android:id="@+id/tvPrioriteVert"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:background="@drawable/bg_priority_box"
-            android:clickable="true"
-            android:focusable="true"
+            android:layout_height="245dp"
+            android:layout_weight="1"
             android:gravity="center"
-            android:text="P"
-            android:textColor="#999999"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:orientation="vertical">
 
+            <TextView
+                android:id="@+id/tvLabelRight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_right"
+                android:textColor="#000000"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/layoutCardsGivenRight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:baselineAligned="false"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/cardRightWhite"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:background="@drawable/bg_priority_box"
+                    android:visibility="gone" />
+
+                <View
+                    android:id="@+id/cardRightYellow"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="3dp"
+                    android:background="#FFEB3B"
+                    android:visibility="gone" />
+
+                <View
+                    android:id="@+id/cardRightRed"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="3dp"
+                    android:background="#F44336"
+                    android:visibility="gone" />
+
+                <View
+                    android:id="@+id/cardRightBlack"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="3dp"
+                    android:background="#000000"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvPriorityRight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="6dp"
+                android:text="@string/priority_right"
+                android:textColor="#999999"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvScoreRight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_score_hint"
+                android:foreground="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minWidth="90dp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="4dp"
+                android:text="@string/score_default"
+                android:textColor="#34C759"
+                android:textSize="56sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnAddRight"
+                    android:layout_width="52dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_cell"
+                    android:text="@string/btn_plus"
+                    android:textColor="#0A7A0A"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnRemoveRight"
+                    android:layout_width="52dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="-1.5dp"
+                    android:background="@drawable/bg_cell"
+                    android:text="@string/btn_minus"
+                    android:textColor="#B00020"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/layoutCardsGivenRouge"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_marginTop="6dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@id/scoreBox"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/layoutCardsGivenVert">
-
-        <View
-            android:id="@+id/cardRougeBlanc"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:background="@drawable/bg_priority_box"
-            android:visibility="gone"/>
-
-        <View
-            android:id="@+id/cardRougeJaune"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:layout_marginStart="4dp"
-            android:background="#FFEB3B"
-            android:visibility="gone"/>
-
-        <View
-            android:id="@+id/cardRougeRouge"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:layout_marginStart="4dp"
-            android:background="#F44336"
-            android:visibility="gone"/>
-
-        <View
-            android:id="@+id/cardRougeNoir"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:layout_marginStart="4dp"
-            android:background="#000000"
-            android:visibility="gone"/>
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/layoutCardsGivenVert"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="12dp"
-        android:layout_marginTop="6dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@id/scoreBox"
-        app:layout_constraintStart_toEndOf="@id/layoutCardsGivenRouge"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <View
-            android:id="@+id/cardVertBlanc"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:background="@drawable/bg_priority_box"
-            android:visibility="gone"/>
-
-        <View
-            android:id="@+id/cardVertJaune"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:layout_marginStart="4dp"
-            android:background="#FFEB3B"
-            android:visibility="gone"/>
-
-        <View
-            android:id="@+id/cardVertRouge"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:layout_marginStart="4dp"
-            android:background="#F44336"
-            android:visibility="gone"/>
-
-        <View
-            android:id="@+id/cardVertNoir"
-            android:layout_width="16dp"
-            android:layout_height="16dp"
-            android:layout_marginStart="4dp"
-            android:background="#000000"
-            android:visibility="gone"/>
-
-    </LinearLayout>
-
-    <!-- ===== Boutons cartons (un seul jeu, ouvre "Pour qui ?" au clic) ===== -->
 
     <LinearLayout
         android:id="@+id/layoutCards"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="16dp"
         android:layout_marginBottom="16dp"
         android:background="@drawable/bg_box"
+        android:baselineAligned="false"
         android:orientation="horizontal"
         android:padding="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.666"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/layoutScore"
+        app:layout_constraintTop_toBottomOf="@id/layoutScoreboard"
         app:layout_constraintVertical_bias="1.0">
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnWhite"
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_card_white" />
+            android:background="@drawable/bg_card_white"
+            android:text="@string/card_white"
+            android:textAllCaps="false"
+            android:textColor="#000000"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnYellow"
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_card_yellow" />
+            android:background="@drawable/bg_card_yellow"
+            android:text="@string/card_yellow"
+            android:textAllCaps="false"
+            android:textColor="#000000"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnRed"
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_card_red" />
+            android:background="@drawable/bg_card_red"
+            android:text="@string/card_red"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
-        <Button
+        <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnBlack"
             android:layout_width="0dp"
             android:layout_height="55dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_card_black" />
-
+            android:background="@drawable/bg_card_black"
+            android:text="@string/card_black"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
