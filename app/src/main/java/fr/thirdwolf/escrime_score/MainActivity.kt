@@ -22,14 +22,20 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
+import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
+    companion object {
+        private const val TICK_INTERVAL_MS = 30L
+        private const val TEN_SECONDS_MS = 10_000L
+    }
+
     // Timer
-    private var timeLeftMillis = 0L
+    private var timeLeftMillis = 3 * 60 * 1000L
     private var countDownTimer: CountDownTimer? = null
     private var isRunning = false
 
@@ -37,11 +43,22 @@ class MainActivity : AppCompatActivity() {
     private var scoreLeft = 0
     private var scoreRight = 0
 
+    // Priorité
+    private var activePriority: String? = null
+
     // Vues
     private lateinit var tvTimer: TextView
     private lateinit var btnStartStop: AppCompatButton
+    private lateinit var btnMenu: TextView
+    private lateinit var tvLabelLeft: TextView
+    private lateinit var tvLabelRight: TextView
     private lateinit var tvScoreLeft: TextView
     private lateinit var tvScoreRight: TextView
+    private lateinit var tvPriorityLeft: TextView
+    private lateinit var tvPriorityRight: TextView
+
+    // Camp
+    private var isRedOnLeft = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,13 +73,20 @@ class MainActivity : AppCompatActivity() {
         bindViews()
         setupTimer()
         setupScores()
+        setupPriority()
+        setupSideSwap()
     }
 
     private fun bindViews() {
         tvTimer = findViewById(R.id.tvTimer)
         btnStartStop = findViewById(R.id.btnStartStop)
+        btnMenu = findViewById(R.id.btnMenu)
+        tvLabelLeft = findViewById(R.id.tvLabelLeft)
+        tvLabelRight = findViewById(R.id.tvLabelRight)
         tvScoreLeft = findViewById(R.id.tvScoreLeft)
         tvScoreRight = findViewById(R.id.tvScoreRight)
+        tvPriorityLeft = findViewById(R.id.tvPriorityLeft)
+        tvPriorityRight = findViewById(R.id.tvPriorityRight)
     }
 
     // Timer
@@ -81,7 +105,7 @@ class MainActivity : AppCompatActivity() {
         btnStartStop.text = getString(R.string.btn_stop)
         btnStartStop.setBackgroundResource(R.drawable.bg_start_red)
 
-        countDownTimer = object : CountDownTimer(timeLeftMillis, 1000) {
+        countDownTimer = object : CountDownTimer(timeLeftMillis, TICK_INTERVAL_MS) {
             override fun onTick(millisUntilFinished: Long) {
                 timeLeftMillis = millisUntilFinished
                 updateTimerText()
@@ -104,10 +128,16 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateTimerText() {
-        val totalSeconds = (timeLeftMillis / 1000).toInt()
-        val minutes = totalSeconds / 60
-        val seconds = totalSeconds % 60
-        tvTimer.text = String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds)
+        if (timeLeftMillis >= TEN_SECONDS_MS) {
+            val totalSeconds = (timeLeftMillis / 1000).toInt()
+            val minutes = totalSeconds / 60
+            val seconds = totalSeconds % 60
+            tvTimer.text = String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds)
+        } else {
+            val seconds = (timeLeftMillis / 1000).toInt()
+            val centiseconds = (timeLeftMillis % 1000 / 10).toInt()
+            tvTimer.text = String.format(Locale.getDefault(), "%02d.%02d", seconds, centiseconds)
+        }
     }
 
     // Scores
@@ -130,7 +160,6 @@ class MainActivity : AppCompatActivity() {
             updateScores()
         }
 
-        // Cliquer directement sur le score l'incrémente aussi
         tvScoreLeft.setOnClickListener {
             scoreLeft++
             updateScores()
@@ -144,5 +173,63 @@ class MainActivity : AppCompatActivity() {
     private fun updateScores() {
         tvScoreLeft.text = scoreLeft.toString()
         tvScoreRight.text = scoreRight.toString()
+    }
+
+    // Priorité
+
+    private fun setupPriority() {
+        tvPriorityLeft.setOnClickListener {
+            activePriority = if (activePriority == "left") null else "left"
+            updatePriorityViews()
+        }
+        tvPriorityRight.setOnClickListener {
+            activePriority = if (activePriority == "right") null else "right"
+            updatePriorityViews()
+        }
+    }
+
+    private fun updatePriorityViews() {
+        val defaultColor = "#616161".toColorInt()
+        val redColor = "#FF3B30".toColorInt()
+        val greenColor = "#34C759".toColorInt()
+
+        val leftActiveColor = if (isRedOnLeft) redColor else greenColor
+        val rightActiveColor = if (isRedOnLeft) greenColor else redColor
+
+        tvPriorityLeft.setTextColor(if (activePriority == "left") leftActiveColor else defaultColor)
+        tvPriorityRight.setTextColor(if (activePriority == "right") rightActiveColor else defaultColor)
+    }
+
+    // Changement de camp
+
+    private fun setupSideSwap() {
+        applySideColors()
+        // TODO : move to the menue presets (⋮) when it will be done
+        btnMenu.setOnClickListener {
+            swapSides()
+        }
+    }
+
+    private fun swapSides() {
+        isRedOnLeft = !isRedOnLeft
+
+        val tempScore = scoreLeft
+        scoreLeft = scoreRight
+        scoreRight = tempScore
+
+        applySideColors()
+        updateScores()
+        updatePriorityViews()
+    }
+
+    private fun applySideColors() {
+        val redColor = "#FF3B30".toColorInt()
+        val greenColor = "#34C759".toColorInt()
+
+        tvLabelLeft.text = getString(if (isRedOnLeft) R.string.label_left else R.string.label_right)
+        tvLabelRight.text = getString(if (isRedOnLeft) R.string.label_right else R.string.label_left)
+
+        tvScoreLeft.setTextColor(if (isRedOnLeft) redColor else greenColor)
+        tvScoreRight.setTextColor(if (isRedOnLeft) greenColor else redColor)
     }
 }

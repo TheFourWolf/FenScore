@@ -19,7 +19,7 @@
     <string name="icon_weapon" translatable="false">⚔</string>
     <string name="icon_menu" translatable="false">⋮</string>
     <string name="period_default">Period</string>
-    <string name="timer_default">03:00</string>
+    <string name="timer_default" translatable="false">03:00</string>
     <string name="btn_start" translatable="false">START</string>
     <string name="btn_stop" translatable="false">STOP</string>
     <string name="label_left">Red</string>
