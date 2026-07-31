@@ -25,4 +25,10 @@
     <string name="card_yellow">Carton\nJaune</string>
     <string name="card_red">Carton\nRouge</string>
     <string name="card_black">Carton\nNoir</string>
+    <string name="cd_score_left">Score du tireur gauche, appuyer pour ajouter un point</string>
+    <string name="cd_score_right">Score du tireur droit, appuyer pour ajouter un point</string>
+    <string name="cd_add_left">Ajouter un point, gauche</string>
+    <string name="cd_remove_left">Retirer un point, gauche</string>
+    <string name="cd_add_right">Ajouter un point, droite</string>
+    <string name="cd_remove_right">Retirer un point, droite</string>
 </resources>

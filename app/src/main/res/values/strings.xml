@@ -33,4 +33,10 @@
     <string name="card_yellow">Yellow Card</string>
     <string name="card_red">Red\nCard</string>
     <string name="card_black">Black\nCard</string>
+    <string name="cd_score_left">Left fencer score, tap to add a point</string>
+    <string name="cd_score_right">Right fencer score, tap to add a point</string>
+    <string name="cd_add_left">Add a point, left</string>
+    <string name="cd_remove_left">Remove a point, left</string>
+    <string name="cd_add_right">Add a point, right</string>
+    <string name="cd_remove_right">Remove a point, right</string>
 </resources>

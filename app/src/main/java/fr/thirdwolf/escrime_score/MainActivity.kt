@@ -230,7 +230,7 @@ class MainActivity : AppCompatActivity() {
     private fun updatePriorityViews() {
         val defaultColor = "#616161".toColorInt()
         val redColor = "#FF3B30".toColorInt()
-        val greenColor = "#34C759".toColorInt()
+        val greenColor = "#1B8A3D".toColorInt()
 
         val leftActiveColor = if (isRedOnLeft) redColor else greenColor
         val rightActiveColor = if (isRedOnLeft) greenColor else redColor
@@ -263,7 +263,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun applySideColors() {
         val redColor = "#FF3B30".toColorInt()
-        val greenColor = "#34C759".toColorInt()
+        val greenColor = "#1B8A3D".toColorInt()
 
         tvLabelLeft.text = getString(if (isRedOnLeft) R.string.label_left else R.string.label_right)
         tvLabelRight.text = getString(if (isRedOnLeft) R.string.label_right else R.string.label_left)
