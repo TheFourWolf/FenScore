@@ -16,6 +16,7 @@
 
 package fr.thirdwolf.escrime_score
 
+import android.content.Context
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.widget.TextView
@@ -32,6 +33,13 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val TICK_INTERVAL_MS = 30L
         private const val TEN_SECONDS_MS = 10_000L
+
+        private const val PREFS_NAME = "escrime_score_state"
+        private const val KEY_SCORE_LEFT = "scoreLeft"
+        private const val KEY_SCORE_RIGHT = "scoreRight"
+        private const val KEY_TIME_LEFT_MILLIS = "timeLeftMillis"
+        private const val KEY_IS_RED_ON_LEFT = "isRedOnLeft"
+        private const val KEY_ACTIVE_PRIORITY = "activePriority"
     }
 
     // Timer
@@ -71,10 +79,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         bindViews()
+        loadState()
         setupTimer()
         setupScores()
+        updateScores()
         setupPriority()
+        updatePriorityViews()
         setupSideSwap()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        saveState()
     }
 
     private fun bindViews() {
@@ -87,6 +103,29 @@ class MainActivity : AppCompatActivity() {
         tvScoreRight = findViewById(R.id.tvScoreRight)
         tvPriorityLeft = findViewById(R.id.tvPriorityLeft)
         tvPriorityRight = findViewById(R.id.tvPriorityRight)
+    }
+
+    // Sauvegarde / restauration
+
+    private fun loadState() {
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        scoreLeft = prefs.getInt(KEY_SCORE_LEFT, scoreLeft)
+        scoreRight = prefs.getInt(KEY_SCORE_RIGHT, scoreRight)
+        timeLeftMillis = prefs.getLong(KEY_TIME_LEFT_MILLIS, timeLeftMillis)
+        isRedOnLeft = prefs.getBoolean(KEY_IS_RED_ON_LEFT, isRedOnLeft)
+        activePriority = prefs.getString(KEY_ACTIVE_PRIORITY, null)
+        isRunning = false
+    }
+
+    private fun saveState() {
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit()
+            .putInt(KEY_SCORE_LEFT, scoreLeft)
+            .putInt(KEY_SCORE_RIGHT, scoreRight)
+            .putLong(KEY_TIME_LEFT_MILLIS, timeLeftMillis)
+            .putBoolean(KEY_IS_RED_ON_LEFT, isRedOnLeft)
+            .putString(KEY_ACTIVE_PRIORITY, activePriority)
+            .apply()
     }
 
     // Timer
@@ -204,7 +243,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupSideSwap() {
         applySideColors()
-        // TODO : move to the menue presets (⋮) when it will be done
+        // TODO : move to the menu presets (⋮) when it will be done
         btnMenu.setOnClickListener {
             swapSides()
         }
