@@ -19,7 +19,7 @@
     <string name="icon_weapon" translatable="false">⚔</string>
     <string name="icon_menu" translatable="false">⋮</string>
     <string name="period_default">Period</string>
-    <string name="timer_default" translatable="false">03:00</string>
+    <string name="timer_default">03:00</string>
     <string name="btn_start" translatable="false">START</string>
     <string name="btn_stop" translatable="false">STOP</string>
     <string name="label_left">Red</string>
@@ -39,4 +39,28 @@
     <string name="cd_remove_left">Remove a point, left</string>
     <string name="cd_add_right">Add a point, right</string>
     <string name="cd_remove_right">Remove a point, right</string>
+    <string name="reset_score">Reset\nscore</string>
+    <string name="reset_all">Reset\nall</string>
+    <string name="icon_arrow_up" translatable="false">▲</string>
+    <string name="icon_arrow_down" translatable="false">▼</string>
+    <string name="timer_separator" translatable="false">:</string>
+    <string name="digit_placeholder" translatable="false">0</string>
+    <string name="preset_1min" translatable="false">1:00</string>
+    <string name="preset_2min" translatable="false">2:00</string>
+    <string name="preset_3min" translatable="false">3:00</string>
+    <string name="icon_swap" translatable="false">⇄</string>
+    <string name="icon_not_implemented" translatable="false">?</string>
+    <string name="cd_min_tens_up">Increase tens of minutes</string>
+    <string name="cd_min_tens_down">Decrease tens of minutes</string>
+    <string name="cd_min_units_up">Increase minutes</string>
+    <string name="cd_min_units_down">Decrease minutes</string>
+    <string name="cd_sec_tens_up">Increase tens of seconds</string>
+    <string name="cd_sec_tens_down">Decrease tens of seconds</string>
+    <string name="cd_sec_units_up">Increase seconds</string>
+    <string name="cd_sec_units_down">Decrease seconds</string>
+    <string name="cd_swap_sides">Swap sides</string>
+    <string name="cd_not_implemented">Not implemented yet</string>
+    <string name="pour_qui_titre">For who ?</string>
+    <string name="icon_back" translatable="false">←</string>
+    <string name="cd_back_card">Back</string>
 </resources>

@@ -16,6 +16,7 @@
 
 <resources>
     <string name="period_default">Periode</string>
+    <string name="timer_default">03:00</string>
     <string name="label_left">Rouge</string>
     <string name="label_right">Vert</string>
     <string name="priority_left">Priorité ━━━━━━━━▶</string>
@@ -31,4 +32,18 @@
     <string name="cd_remove_left">Retirer un point, gauche</string>
     <string name="cd_add_right">Ajouter un point, droite</string>
     <string name="cd_remove_right">Retirer un point, droite</string>
+    <string name="reset_score">Remise\nà 0</string>
+    <string name="reset_all">Reset\nglobal</string>
+    <string name="cd_min_tens_up">Augmenter les dizaines de minutes</string>
+    <string name="cd_min_tens_down">Diminuer les dizaines de minutes</string>
+    <string name="cd_min_units_up">Augmenter les minutes</string>
+    <string name="cd_min_units_down">Diminuer les minutes</string>
+    <string name="cd_sec_tens_up">Augmenter les dizaines de secondes</string>
+    <string name="cd_sec_tens_down">Diminuer les dizaines de secondes</string>
+    <string name="cd_sec_units_up">Augmenter les secondes</string>
+    <string name="cd_sec_units_down">Diminuer les secondes</string>
+    <string name="cd_swap_sides">Échanger les côtés</string>
+    <string name="cd_not_implemented">Pas encore disponible</string>
+    <string name="pour_qui_titre">Pour qui ?</string>
+    <string name="cd_back_card">Retour</string>
 </resources>
