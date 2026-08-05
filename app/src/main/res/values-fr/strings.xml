@@ -16,12 +16,13 @@
 
 <resources>
     <string name="period_default">Periode</string>
-    <string name="timer_default">03:00</string>
+    <string name="period_format">Période %1$d</string>
+    <string name="period_next">Période Suivante</string>
+    <string name="period_previous">Période Précédente</string>
     <string name="label_left">Rouge</string>
     <string name="label_right">Vert</string>
     <string name="priority_left">Priorité ━━━━━━━━▶</string>
     <string name="priority_right">◀━━━━━━━━ Priorité</string>
-    <string name="score_default">0</string>
     <string name="card_white">Carton\nBlanc</string>
     <string name="card_yellow">Carton\nJaune</string>
     <string name="card_red">Carton\nRouge</string>

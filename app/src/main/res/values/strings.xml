@@ -15,18 +15,21 @@
   -->
 
 <resources>
-    <string name="app_name" translatable="false">escrime_score</string>
+    <string name="app_name" translatable="false">escrime_score_C10H15N</string>
     <string name="icon_weapon" translatable="false">⚔</string>
     <string name="icon_menu" translatable="false">⋮</string>
     <string name="period_default">Period</string>
-    <string name="timer_default">03:00</string>
+    <string name="period_format">Period %1$d</string>
+    <string name="period_next">Next Period</string>
+    <string name="period_previous">Previous Period</string>
+    <string name="timer_default" translatable="false">03:00</string>
     <string name="btn_start" translatable="false">START</string>
     <string name="btn_stop" translatable="false">STOP</string>
     <string name="label_left">Red</string>
     <string name="label_right">Green</string>
     <string name="priority_left">Priority ━━━━━━━━▶</string>
     <string name="priority_right">◀━━━━━━━━ Priority</string>
-    <string name="score_default">0</string>
+    <string name="score_default" translatable="false">0</string>
     <string name="btn_minus" translatable="false">—</string>
     <string name="btn_plus" translatable="false">+</string>
     <string name="card_white">White Card</string>
@@ -60,7 +63,7 @@
     <string name="cd_sec_units_down">Decrease seconds</string>
     <string name="cd_swap_sides">Swap sides</string>
     <string name="cd_not_implemented">Not implemented yet</string>
-    <string name="pour_qui_titre">For who ?</string>
+    <string name="pour_qui_titre">For whom?</string>
     <string name="icon_back" translatable="false">←</string>
     <string name="cd_back_card">Back</string>
 </resources>

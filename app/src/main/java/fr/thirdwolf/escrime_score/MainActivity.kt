@@ -31,6 +31,8 @@ import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import org.json.JSONArray
+import org.json.JSONObject
 import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
@@ -55,7 +57,24 @@ class MainActivity : AppCompatActivity() {
         private const val KEY_CARD_RIGHT_YELLOW = "cardRightYellow"
         private const val KEY_CARD_RIGHT_RED = "cardRightRed"
         private const val KEY_CARD_RIGHT_BLACK = "cardRightBlack"
+        private const val KEY_CURRENT_PERIOD = "currentPeriod"
+        private const val KEY_PERIOD_SNAPSHOTS = "periodSnapshots"
     }
+
+    private data class PeriodSnapshot(
+        val scoreLeft: Int,
+        val scoreRight: Int,
+        val timeLeftMillis: Long,
+        val activePriority: String?,
+        val cardLeftWhite: Boolean,
+        val cardLeftYellow: Boolean,
+        val cardLeftRed: Boolean,
+        val cardLeftBlack: Boolean,
+        val cardRightWhite: Boolean,
+        val cardRightYellow: Boolean,
+        val cardRightRed: Boolean,
+        val cardRightBlack: Boolean
+    )
 
     // Timer
     private var timeLeftMillis = DEFAULT_TIME_MILLIS
@@ -67,11 +86,12 @@ class MainActivity : AppCompatActivity() {
     private var scoreLeft = 0
     private var scoreRight = 0
 
-    // Priorité
+    // Priority
     private var activePriority: String? = null
 
-    // Vues
+    // Views
     private lateinit var tvTimer: TextView
+    private lateinit var tvPeriod: TextView
     private lateinit var btnStartStop: AppCompatButton
     private lateinit var btnMenu: TextView
     private lateinit var tvLabelLeft: TextView
@@ -90,8 +110,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var cardRightRed: View
     private lateinit var cardRightBlack: View
 
-    // Camp
+    // Side
     private var isRedOnLeft = true
+
+    // Period
+    private var currentPeriod = 1
+    private val periodSnapshots = mutableMapOf<Int, PeriodSnapshot>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -112,6 +136,8 @@ class MainActivity : AppCompatActivity() {
         updatePriorityViews()
         setupSideSwap()
         setupCards()
+        setupPeriodDialog()
+        updatePeriodText()
     }
 
     override fun onPause() {
@@ -121,6 +147,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun bindViews() {
         tvTimer = findViewById(R.id.tvTimer)
+        tvPeriod = findViewById(R.id.tvPeriod)
         btnStartStop = findViewById(R.id.btnStartStop)
         btnMenu = findViewById(R.id.btnMenu)
         tvLabelLeft = findViewById(R.id.tvLabelLeft)
@@ -139,7 +166,7 @@ class MainActivity : AppCompatActivity() {
         cardRightBlack = findViewById(R.id.cardRightBlack)
     }
 
-    // Sauvegarde / restauration
+    // Save / restore
 
     private fun loadState() {
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -159,6 +186,9 @@ class MainActivity : AppCompatActivity() {
         cardRightYellow.visibility = if (prefs.getBoolean(KEY_CARD_RIGHT_YELLOW, false)) View.VISIBLE else View.INVISIBLE
         cardRightRed.visibility = if (prefs.getBoolean(KEY_CARD_RIGHT_RED, false)) View.VISIBLE else View.INVISIBLE
         cardRightBlack.visibility = if (prefs.getBoolean(KEY_CARD_RIGHT_BLACK, false)) View.VISIBLE else View.INVISIBLE
+
+        currentPeriod = prefs.getInt(KEY_CURRENT_PERIOD, 1)
+        deserializeSnapshots(prefs.getString(KEY_PERIOD_SNAPSHOTS, "") ?: "")
     }
 
     private fun saveState() {
@@ -178,6 +208,8 @@ class MainActivity : AppCompatActivity() {
             .putBoolean(KEY_CARD_RIGHT_YELLOW, cardRightYellow.visibility == View.VISIBLE)
             .putBoolean(KEY_CARD_RIGHT_RED, cardRightRed.visibility == View.VISIBLE)
             .putBoolean(KEY_CARD_RIGHT_BLACK, cardRightBlack.visibility == View.VISIBLE)
+            .putInt(KEY_CURRENT_PERIOD, currentPeriod)
+            .putString(KEY_PERIOD_SNAPSHOTS, serializeSnapshots())
             .apply()
     }
 
@@ -267,7 +299,7 @@ class MainActivity : AppCompatActivity() {
         tvScoreRight.text = scoreRight.toString()
     }
 
-    // Priorité
+    // Priority
 
     private fun setupPriority() {
         tvPriorityLeft.setOnClickListener {
@@ -292,7 +324,7 @@ class MainActivity : AppCompatActivity() {
         tvPriorityRight.setTextColor(if (activePriority == "right") rightActiveColor else defaultColor)
     }
 
-    // Changement de camp
+    // Switch sides
 
     private fun setupSideSwap() {
         applySideColors()
@@ -335,7 +367,7 @@ class MainActivity : AppCompatActivity() {
         tvScoreRight.setTextColor(if (isRedOnLeft) greenColor else redColor)
     }
 
-    // Cartons
+    // Cards
 
     private fun setupCards() {
         findViewById<AppCompatButton>(R.id.btnWhite).setOnClickListener {
@@ -390,7 +422,7 @@ class MainActivity : AppCompatActivity() {
         dialog.show()
     }
 
-    // 2e yellow card = red card
+    // 2nd yellow card = red card
     private fun openYellowCardDialog() {
         val view = layoutInflater.inflate(R.layout.dialog_pour_qui, null)
         val dialog = AlertDialog.Builder(this).setView(view).create()
@@ -434,6 +466,142 @@ class MainActivity : AppCompatActivity() {
         val intent = Intent(this, CardConfirmationActivity::class.java)
         intent.putExtra(CardConfirmationActivity.EXTRA_COLOR, colorHex)
         startActivity(intent)
+    }
+
+    // Période
+
+    private fun updatePeriodText() {
+        tvPeriod.text = getString(R.string.period_format, currentPeriod)
+    }
+
+    private fun setupPeriodDialog() {
+        tvPeriod.setOnClickListener {
+            val view = layoutInflater.inflate(R.layout.dialog_period, null)
+            val dialog = AlertDialog.Builder(this).setView(view).create()
+
+            view.findViewById<TextView>(R.id.tvPeriodDialogTitle).text =
+                getString(R.string.period_format, currentPeriod)
+
+            view.findViewById<AppCompatButton>(R.id.btnNextPeriod).setOnClickListener {
+                dialog.dismiss()
+                goToNextPeriod()
+            }
+
+            val btnPrev = view.findViewById<AppCompatButton>(R.id.btnPrevPeriod)
+            if (currentPeriod >= 2) {
+                btnPrev.visibility = View.VISIBLE
+                btnPrev.setOnClickListener {
+                    dialog.dismiss()
+                    goToPreviousPeriod()
+                }
+            }
+
+            dialog.show()
+        }
+    }
+
+    private fun captureSnapshot() = PeriodSnapshot(
+        scoreLeft = scoreLeft,
+        scoreRight = scoreRight,
+        timeLeftMillis = timeLeftMillis,
+        activePriority = activePriority,
+        cardLeftWhite = cardLeftWhite.visibility == View.VISIBLE,
+        cardLeftYellow = cardLeftYellow.visibility == View.VISIBLE,
+        cardLeftRed = cardLeftRed.visibility == View.VISIBLE,
+        cardLeftBlack = cardLeftBlack.visibility == View.VISIBLE,
+        cardRightWhite = cardRightWhite.visibility == View.VISIBLE,
+        cardRightYellow = cardRightYellow.visibility == View.VISIBLE,
+        cardRightRed = cardRightRed.visibility == View.VISIBLE,
+        cardRightBlack = cardRightBlack.visibility == View.VISIBLE
+    )
+
+    private fun restoreSnapshot(snapshot: PeriodSnapshot) {
+        scoreLeft = snapshot.scoreLeft
+        scoreRight = snapshot.scoreRight
+        timeLeftMillis = snapshot.timeLeftMillis
+        activePriority = snapshot.activePriority
+        cardLeftWhite.visibility = if (snapshot.cardLeftWhite) View.VISIBLE else View.INVISIBLE
+        cardLeftYellow.visibility = if (snapshot.cardLeftYellow) View.VISIBLE else View.INVISIBLE
+        cardLeftRed.visibility = if (snapshot.cardLeftRed) View.VISIBLE else View.INVISIBLE
+        cardLeftBlack.visibility = if (snapshot.cardLeftBlack) View.VISIBLE else View.INVISIBLE
+        cardRightWhite.visibility = if (snapshot.cardRightWhite) View.VISIBLE else View.INVISIBLE
+        cardRightYellow.visibility = if (snapshot.cardRightYellow) View.VISIBLE else View.INVISIBLE
+        cardRightRed.visibility = if (snapshot.cardRightRed) View.VISIBLE else View.INVISIBLE
+        cardRightBlack.visibility = if (snapshot.cardRightBlack) View.VISIBLE else View.INVISIBLE
+
+        updateScores()
+        updatePriorityViews()
+        updateTimerText()
+    }
+
+    private fun goToNextPeriod() {
+        periodSnapshots[currentPeriod] = captureSnapshot()
+        currentPeriod++
+
+        val existing = periodSnapshots[currentPeriod]
+        if (existing != null) {
+            restoreSnapshot(existing)
+        } else {
+            timeLeftMillis = savedDurationMillis
+            activePriority = null
+            updatePriorityViews()
+            updateTimerText()
+        }
+        updatePeriodText()
+    }
+
+    private fun goToPreviousPeriod() {
+        if (currentPeriod < 2) return
+        periodSnapshots[currentPeriod] = captureSnapshot()
+        currentPeriod--
+
+        periodSnapshots[currentPeriod]?.let { restoreSnapshot(it) }
+        updatePeriodText()
+    }
+
+    private fun serializeSnapshots(): String {
+        val array = JSONArray()
+        for ((period, snapshot) in periodSnapshots) {
+            val obj = JSONObject()
+            obj.put("period", period)
+            obj.put("scoreLeft", snapshot.scoreLeft)
+            obj.put("scoreRight", snapshot.scoreRight)
+            obj.put("timeLeftMillis", snapshot.timeLeftMillis)
+            obj.put("activePriority", snapshot.activePriority ?: JSONObject.NULL)
+            obj.put("cardLeftWhite", snapshot.cardLeftWhite)
+            obj.put("cardLeftYellow", snapshot.cardLeftYellow)
+            obj.put("cardLeftRed", snapshot.cardLeftRed)
+            obj.put("cardLeftBlack", snapshot.cardLeftBlack)
+            obj.put("cardRightWhite", snapshot.cardRightWhite)
+            obj.put("cardRightYellow", snapshot.cardRightYellow)
+            obj.put("cardRightRed", snapshot.cardRightRed)
+            obj.put("cardRightBlack", snapshot.cardRightBlack)
+            array.put(obj)
+        }
+        return array.toString()
+    }
+
+    private fun deserializeSnapshots(json: String) {
+        periodSnapshots.clear()
+        if (json.isEmpty()) return
+        val array = JSONArray(json)
+        for (i in 0 until array.length()) {
+            val obj = array.getJSONObject(i)
+            periodSnapshots[obj.getInt("period")] = PeriodSnapshot(
+                scoreLeft = obj.getInt("scoreLeft"),
+                scoreRight = obj.getInt("scoreRight"),
+                timeLeftMillis = obj.getLong("timeLeftMillis"),
+                activePriority = if (obj.isNull("activePriority")) null else obj.getString("activePriority"),
+                cardLeftWhite = obj.getBoolean("cardLeftWhite"),
+                cardLeftYellow = obj.getBoolean("cardLeftYellow"),
+                cardLeftRed = obj.getBoolean("cardLeftRed"),
+                cardLeftBlack = obj.getBoolean("cardLeftBlack"),
+                cardRightWhite = obj.getBoolean("cardRightWhite"),
+                cardRightYellow = obj.getBoolean("cardRightYellow"),
+                cardRightRed = obj.getBoolean("cardRightRed"),
+                cardRightBlack = obj.getBoolean("cardRightBlack")
+            )
+        }
     }
 
     // Menu
@@ -510,8 +678,11 @@ class MainActivity : AppCompatActivity() {
             cardRightYellow.visibility = View.INVISIBLE
             cardRightRed.visibility = View.INVISIBLE
             cardRightBlack.visibility = View.INVISIBLE
+            periodSnapshots.clear()
+            currentPeriod = 1
             updateScores()
             updatePriorityViews()
+            updatePeriodText()
             refreshDigits()
             updateTimerText()
             dialog.dismiss()
