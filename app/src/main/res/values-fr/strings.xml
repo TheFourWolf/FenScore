@@ -47,4 +47,9 @@
     <string name="cd_not_implemented">Pas encore disponible</string>
     <string name="pour_qui_titre">Pour qui ?</string>
     <string name="cd_back_card">Retour</string>
+    <string name="weapon_dialog_title">Choisir arme</string>
+    <string name="weapon_foil">Fleuret</string>
+    <string name="weapon_epee">Épée</string>
+    <string name="weapon_sabre">Sabre</string>
+    <string name="double_touch">Touche\nDouble</string>
 </resources>
