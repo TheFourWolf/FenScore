@@ -44,7 +44,6 @@ class MainActivity : AppCompatActivity() {
         private const val TICK_INTERVAL_MS = 30L
         private const val TEN_SECONDS_MS = 10_000L
         private const val DEFAULT_TIME_MILLIS = 3 * 60 * 1000L
-
         private const val PREFS_NAME = "escrime_score_state"
         private const val KEY_SCORE_LEFT = "scoreLeft"
         private const val KEY_SCORE_RIGHT = "scoreRight"
@@ -98,10 +97,11 @@ class MainActivity : AppCompatActivity() {
     // Side
     private var isRedOnLeft = true
 
-    /// Period
+    // Period
     private var currentPeriod = 1
     private val periodSnapshots = mutableMapOf<Int, PeriodSnapshot>()
 
+    // Weapon
     private var currentWeapon = "foil"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -136,7 +136,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Save / restore
-
     private fun loadState() {
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         scoreLeft = prefs.getInt(KEY_SCORE_LEFT, scoreLeft)
@@ -236,7 +235,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Scores
-
     private fun setupScores() {
         binding.btnAddLeft.setOnClickListener {
             scoreLeft++
@@ -271,7 +269,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Priority
-
     private fun setupPriority() {
         binding.tvPriorityLeft.setOnClickListener {
             activePriority = if (activePriority == "left") null else "left"
@@ -295,8 +292,7 @@ class MainActivity : AppCompatActivity() {
         binding.tvPriorityRight.setTextColor(if (activePriority == "right") rightActiveColor else defaultColor)
     }
 
-    // Side Swap
-
+    // Side switch
     private fun setupSideSwap() {
         applySideColors()
         binding.btnMenu.setOnClickListener {
@@ -310,6 +306,12 @@ class MainActivity : AppCompatActivity() {
         val tempScore = scoreLeft
         scoreLeft = scoreRight
         scoreRight = tempScore
+
+        activePriority = when (activePriority) {
+            "left" -> "right"
+            "right" -> "left"
+            else -> null
+        }
 
         swapVisibility(binding.cardLeftWhite, binding.cardRightWhite)
         swapVisibility(binding.cardLeftYellow, binding.cardRightYellow)
@@ -339,7 +341,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Cards
-
     private fun setupCards() {
         binding.btnWhite.setOnClickListener {
             openPourQui("#FFFFFF", binding.cardLeftWhite, binding.cardRightWhite)
@@ -433,13 +434,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Period
-
     private fun updatePeriodText() {
         binding.tvPeriod.text = getString(R.string.period_format, currentPeriod)
     }
 
     private fun setupPeriodDialog() {
         binding.tvPeriod.setOnClickListener {
+            if (isRunning) stopTimer()
             val dialogBinding = DialogPeriodBinding.inflate(layoutInflater)
             val dialog = AlertDialog.Builder(this).setView(dialogBinding.root).create()
 
@@ -601,15 +602,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun applyWeaponRules() {
         val isEpee = currentWeapon == "epee"
-
-        binding.tvPriorityLeft.visibility = if (isEpee) View.GONE else View.VISIBLE
-        binding.tvPriorityRight.visibility = if (isEpee) View.GONE else View.VISIBLE
         binding.btnDoubleTouch.visibility = if (isEpee) View.VISIBLE else View.INVISIBLE
-
-        if (isEpee) {
-            activePriority = null
-            updatePriorityViews()
-        }
     }
 
     private fun setupHeaderNotImplemented() {
@@ -619,7 +612,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Menu
-
     private fun showMenuSheet() {
         if (isRunning) stopTimer()
 
@@ -637,11 +629,172 @@ class MainActivity : AppCompatActivity() {
             sheetBinding.tvSecUnits.text = (seconds % 10).toString()
         }
 
-        fun adjustTime(deltaMillis: Long) {
-            timeLeftMillis = (timeLeftMillis + deltaMillis).coerceAtLeast(0)
-            savedDurationMillis = timeLeftMillis
+        fun setFromDigits(mt: Int, mu: Int, st: Int, su: Int) {
+            val newMinutes = mt * 10 + mu
+            val newSeconds = st * 10 + su
+            val newMillis = (newMinutes * 60L + newSeconds) * 1000L
+            timeLeftMillis = newMillis
+            savedDurationMillis = newMillis
             refreshDigits()
             updateTimerText()
+        }
+
+        fun getDigits(): IntArray {
+            val totalSeconds = (timeLeftMillis / 1000).toInt()
+            val minutes = totalSeconds / 60
+            val seconds = totalSeconds % 60
+            val mt = minutes / 10
+            val mu = minutes % 10
+            val st = seconds / 10
+            val su = seconds % 10
+            return intArrayOf(mt, mu, st, su)
+        }
+
+        fun plusMinTens() {
+            val (mt0, mu, st, su) = getDigits()
+            var mt = mt0
+
+            if (mt == 5) return
+
+            mt += 1
+            setFromDigits(mt, mu, st, su)
+        }
+
+        fun minusMinTens() {
+            val (mt0, mu, st, su) = getDigits()
+            var mt = mt0
+            if (mt == 0) return
+            mt -= 1
+            setFromDigits(mt, mu, st, su)
+        }
+
+        fun plusMinUnits() {
+            val (mt0, mu0, st, su) = getDigits()
+            var mt = mt0
+            var mu = mu0
+
+            if (mt == 5 && mu == 9) return
+
+            mu += 1
+            if (mu == 10) {
+                mu = 0
+                mt += 1
+            }
+
+            setFromDigits(mt, mu, st, su)
+        }
+
+        fun minusMinUnits() {
+            val (mt0, mu0, st, su) = getDigits()
+            var mt = mt0
+            var mu = mu0
+
+            if (mt == 0 && mu == 0) return
+
+            mu -= 1
+            if (mu < 0) {
+                mu = 9
+                mt -= 1
+            }
+
+            setFromDigits(mt, mu, st, su)
+        }
+
+        fun plusSecTens() {
+            val (mt0, mu0, st0, su) = getDigits()
+            var mt = mt0
+            var mu = mu0
+            var st = st0
+
+            if (mt == 5 && mu == 9 && st == 5) return
+
+            if (st < 5) {
+                st += 1
+            } else {
+                st = 0
+                mu += 1
+                if (mu == 10) {
+                    mu = 0
+                    mt += 1
+                }
+            }
+
+            setFromDigits(mt, mu, st, su)
+        }
+
+        fun minusSecTens() {
+            val (mt0, mu0, st0, su) = getDigits()
+            var mt = mt0
+            var mu = mu0
+            var st = st0
+
+            if (mt == 0 && mu == 0 && st == 0) return
+
+            if (st > 0) {
+                st -= 1
+            } else {
+                if (mt == 0 && mu == 0) return
+                st = 5
+                mu -= 1
+                if (mu < 0) {
+                    mu = 9
+                    mt -= 1
+                }
+            }
+
+            setFromDigits(mt, mu, st, su)
+        }
+
+        fun plusSecUnits() {
+            val (mt0, mu0, st0, su0) = getDigits()
+            var mt = mt0
+            var mu = mu0
+            var st = st0
+            var su = su0
+
+            if (mt == 5 && mu == 9 && st == 5 && su == 9) return
+
+            su += 1
+            if (su == 10) {
+                su = 0
+                st += 1
+                if (st == 6) {
+                    st = 0
+                    mu += 1
+                    if (mu == 10) {
+                        mu = 0
+                        mt += 1
+                    }
+                }
+            }
+
+            setFromDigits(mt, mu, st, su)
+        }
+
+        fun minusSecUnits() {
+            val (mt0, mu0, st0, su0) = getDigits()
+            var mt = mt0
+            var mu = mu0
+            var st = st0
+            var su = su0
+
+            if (mt == 0 && mu == 0 && st == 0 && su == 0) return
+
+            su -= 1
+            if (su < 0) {
+                su = 9
+                st -= 1
+                if (st < 0) {
+                    st = 5
+                    mu -= 1
+                    if (mu < 0) {
+                        mu = 9
+                        mt -= 1
+                    }
+                }
+            }
+
+            setFromDigits(mt, mu, st, su)
         }
 
         fun applyPreset(millis: Long) {
@@ -654,14 +807,14 @@ class MainActivity : AppCompatActivity() {
 
         refreshDigits()
 
-        sheetBinding.btnMinTensUp.setOnClickListener { adjustTime(600_000) }
-        sheetBinding.btnMinTensDown.setOnClickListener { adjustTime(-600_000) }
-        sheetBinding.btnMinUnitsUp.setOnClickListener { adjustTime(60_000) }
-        sheetBinding.btnMinUnitsDown.setOnClickListener { adjustTime(-60_000) }
-        sheetBinding.btnSecTensUp.setOnClickListener { adjustTime(10_000) }
-        sheetBinding.btnSecTensDown.setOnClickListener { adjustTime(-10_000) }
-        sheetBinding.btnSecUnitsUp.setOnClickListener { adjustTime(1_000) }
-        sheetBinding.btnSecUnitsDown.setOnClickListener { adjustTime(-1_000) }
+        sheetBinding.btnMinTensUp.setOnClickListener { plusMinTens() }
+        sheetBinding.btnMinTensDown.setOnClickListener { minusMinTens() }
+        sheetBinding.btnMinUnitsUp.setOnClickListener { plusMinUnits() }
+        sheetBinding.btnMinUnitsDown.setOnClickListener { minusMinUnits() }
+        sheetBinding.btnSecTensUp.setOnClickListener { plusSecTens() }
+        sheetBinding.btnSecTensDown.setOnClickListener { minusSecTens() }
+        sheetBinding.btnSecUnitsUp.setOnClickListener { plusSecUnits() }
+        sheetBinding.btnSecUnitsDown.setOnClickListener { minusSecUnits() }
 
         sheetBinding.btnPreset1.setOnClickListener { applyPreset(60_000) }
         sheetBinding.btnPreset2.setOnClickListener { applyPreset(120_000) }
