@@ -17,10 +17,9 @@
 package fr.thirdwolf.escrime_score
 
 import android.os.Bundle
-import android.widget.FrameLayout
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.graphics.toColorInt
+import fr.thirdwolf.escrime_score.databinding.ActivityCardConfirmationBinding
 
 class CardConfirmationActivity : AppCompatActivity() {
 
@@ -28,19 +27,19 @@ class CardConfirmationActivity : AppCompatActivity() {
         const val EXTRA_COLOR = "extra_color"
     }
 
+    private lateinit var binding: ActivityCardConfirmationBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_card_confirmation)
-
-        val root = findViewById<FrameLayout>(R.id.rootCardConfirmation)
-        val btnBack = findViewById<TextView>(R.id.btnBackCard)
+        binding = ActivityCardConfirmationBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         val colorHex = intent.getStringExtra(EXTRA_COLOR) ?: "#FFFFFF"
-        root.setBackgroundColor(colorHex.toColorInt())
+        binding.rootCardConfirmation.setBackgroundColor(colorHex.toColorInt())
 
         val isBlackCard = colorHex.equals("#000000", ignoreCase = true)
-        btnBack.setTextColor(if (isBlackCard) "#FFFFFF".toColorInt() else "#000000".toColorInt())
+        binding.btnBackCard.setTextColor(if (isBlackCard) "#FFFFFF".toColorInt() else "#000000".toColorInt())
 
-        btnBack.setOnClickListener { finish() }
+        binding.btnBackCard.setOnClickListener { finish() }
     }
 }
