@@ -290,13 +290,14 @@
             android:textSize="24sp"/>
 
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnWeaponSheet"
+            android:id="@+id/btnSettingsSheet"
             android:layout_width="0dp"
             android:layout_height="100dp"
             android:layout_weight="1"
             android:layout_marginStart="-1.5dp"
             android:background="@drawable/bg_cell"
-            android:text="@string/icon_weapon"
+            android:contentDescription="@string/cd_settings"
+            android:text="@string/icon_settings"
             android:textColor="#000000"
             android:textSize="24sp"/>
     </LinearLayout>

@@ -33,7 +33,6 @@ import fr.thirdwolf.escrime_score.databinding.ActivityMainBinding
 import fr.thirdwolf.escrime_score.databinding.BottomSheetMenuBinding
 import fr.thirdwolf.escrime_score.databinding.DialogPeriodBinding
 import fr.thirdwolf.escrime_score.databinding.DialogPourQuiBinding
-import fr.thirdwolf.escrime_score.databinding.DialogWeaponBinding
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Locale
@@ -133,6 +132,13 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         saveState()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        currentWeapon = prefs.getString(KEY_WEAPON, currentWeapon) ?: currentWeapon
+        applyWeaponRules()
     }
 
     // Save / restore
@@ -577,29 +583,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun openWeaponDialog() {
-        val dialogBinding = DialogWeaponBinding.inflate(layoutInflater)
-        val dialog = AlertDialog.Builder(this).setView(dialogBinding.root).create()
-
-        dialogBinding.btnWeaponFoil.setOnClickListener {
-            currentWeapon = "foil"
-            applyWeaponRules()
-            dialog.dismiss()
-        }
-        dialogBinding.btnWeaponEpee.setOnClickListener {
-            currentWeapon = "epee"
-            applyWeaponRules()
-            dialog.dismiss()
-        }
-        dialogBinding.btnWeaponSabre.setOnClickListener {
-            currentWeapon = "sabre"
-            applyWeaponRules()
-            dialog.dismiss()
-        }
-
-        dialog.show()
-    }
-
     private fun applyWeaponRules() {
         val isEpee = currentWeapon == "epee"
         binding.btnDoubleTouch.visibility = if (isEpee) View.VISIBLE else View.INVISIBLE
@@ -855,9 +838,9 @@ class MainActivity : AppCompatActivity() {
             dialog.dismiss()
         }
 
-        sheetBinding.btnWeaponSheet.setOnClickListener {
+        sheetBinding.btnSettingsSheet.setOnClickListener {
             dialog.dismiss()
-            openWeaponDialog()
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
 
         dialog.show()
