@@ -80,4 +80,23 @@
         <item>@string/weapon_epee</item>
         <item>@string/weapon_sabre</item>
     </string-array>
+    <string name="settings_theme_label">Theme</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string-array name="theme_choices">
+        <item>@string/theme_auto</item>
+        <item>@string/theme_light</item>
+        <item>@string/theme_dark</item>
+    </string-array>
+    <string name="settings_language_label">Language</string>
+    <string-array name="language_choices" translatable="false">
+        <item>Français</item>
+        <item>English</item>
+    </string-array>
+    <string name="settings_sound_label">Sound at end of time</string>
+    <string name="cd_sound_toggle">Toggle end-of-time sound and vibration</string>
+    <string name="settings_names_label">Fencer names</string>
+    <string name="hint_name_red">Red</string>
+    <string name="hint_name_green">Green</string>
 </resources>

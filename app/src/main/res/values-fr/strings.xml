@@ -33,7 +33,7 @@
     <string name="cd_remove_left">Retirer un point, gauche</string>
     <string name="cd_add_right">Ajouter un point, droite</string>
     <string name="cd_remove_right">Retirer un point, droite</string>
-    <string name="reset_score">Remise\nà 0</string>
+    <string name="reset_score">Reset\nScore</string>
     <string name="reset_all">Reset\nglobal</string>
     <string name="cd_min_tens_up">Augmenter les dizaines de minutes</string>
     <string name="cd_min_tens_down">Diminuer les dizaines de minutes</string>
@@ -55,4 +55,14 @@
     <string name="cd_settings">Paramètres</string>
     <string name="settings_title">Paramètres</string>
     <string name="settings_weapon_label">Choix de l\'arme</string>
+    <string name="settings_theme_label">Thème</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="settings_language_label">Langue</string>
+    <string name="settings_sound_label">Son en fin de temps</string>
+    <string name="cd_sound_toggle">Activer/désactiver le son et la vibration en fin de temps</string>
+    <string name="settings_names_label">Noms des tireurs</string>
+    <string name="hint_name_red">Rouge</string>
+    <string name="hint_name_green">Vert</string>
 </resources>

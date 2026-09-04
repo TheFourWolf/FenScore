@@ -28,7 +28,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:textColor="#000000"
+        android:textColor="@color/color_text_primary"
         android:textSize="20sp"
         android:textStyle="bold"
         tools:text="Période 1"/>
@@ -41,7 +41,7 @@
         android:background="@drawable/bg_cell"
         android:text="@string/period_next"
         android:textAllCaps="false"
-        android:textColor="#000000"
+        android:textColor="@color/color_text_primary"
         android:textStyle="bold"/>
 
     <androidx.appcompat.widget.AppCompatButton
@@ -52,7 +52,7 @@
         android:background="@drawable/bg_cell"
         android:text="@string/period_previous"
         android:textAllCaps="false"
-        android:textColor="#000000"
+        android:textColor="@color/color_text_primary"
         android:textStyle="bold"
         android:visibility="gone"/>
 </LinearLayout>

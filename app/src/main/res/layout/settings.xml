@@ -20,7 +20,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EDEDED"
+    android:background="@color/color_bg"
     tools:context=".SettingsActivity">
 
     <TextView
@@ -35,7 +35,7 @@
         android:focusable="true"
         android:gravity="center"
         android:text="@string/icon_back"
-        android:textColor="#555555"
+        android:textColor="@color/color_text_secondary"
         android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
@@ -49,7 +49,7 @@
         android:layout_marginEnd="12dp"
         android:gravity="center_vertical"
         android:text="@string/settings_title"
-        android:textColor="#000000"
+        android:textColor="@color/color_text_primary"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@id/btnBackSettings"
@@ -57,53 +57,225 @@
         app:layout_constraintStart_toEndOf="@id/btnBackSettings"
         app:layout_constraintTop_toTopOf="@id/btnBackSettings" />
 
-    <!-- Liste des paramètres : un paramètre par ligne, empilés verticalement -->
-    <LinearLayout
-        android:id="@+id/layoutSettingsList"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="12dp"
-        android:layout_marginTop="24dp"
-        android:background="@drawable/bg_box"
-        android:orientation="vertical"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btnBackSettings">
 
-        <!-- Ligne de paramètre : Choix de l'arme -->
+        <!-- Liste des paramètres : un paramètre par ligne, empilés verticalement -->
         <LinearLayout
-            android:id="@+id/rowWeapon"
+            android:id="@+id/layoutSettingsList"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:baselineAligned="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="14dp">
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_box"
+            android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/tvWeaponLabel"
-                android:layout_width="0dp"
+            <!-- Ligne de paramètre : Choix de l'arme -->
+            <LinearLayout
+                android:id="@+id/rowWeapon"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/settings_weapon_label"
-                android:textColor="#000000"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp">
 
-            <Spinner
-                android:id="@+id/spinnerWeapon"
-                android:layout_width="wrap_content"
-                android:layout_height="44dp"
-                android:minWidth="140dp"
-                android:background="@drawable/bg_cell"
-                android:paddingHorizontal="12dp"
-                android:spinnerMode="dropdown" />
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_weapon_label"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerWeapon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:minWidth="140dp"
+                    android:background="@drawable/bg_cell"
+                    android:paddingHorizontal="12dp"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1.5dp"
+                android:background="@color/color_border" />
+
+            <!-- Ligne de paramètre : Thème -->
+            <LinearLayout
+                android:id="@+id/rowTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_theme_label"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerTheme"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:minWidth="140dp"
+                    android:background="@drawable/bg_cell"
+                    android:paddingHorizontal="12dp"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1.5dp"
+                android:background="@color/color_border" />
+
+            <!-- Ligne de paramètre : Langue -->
+            <LinearLayout
+                android:id="@+id/rowLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_language_label"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spinnerLanguage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:minWidth="140dp"
+                    android:background="@drawable/bg_cell"
+                    android:paddingHorizontal="12dp"
+                    android:spinnerMode="dropdown" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1.5dp"
+                android:background="@color/color_border" />
+
+            <!-- Ligne de paramètre : Son en fin de temps -->
+            <LinearLayout
+                android:id="@+id/rowSound"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_sound_label"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <Switch
+                    android:id="@+id/switchSound"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/cd_sound_toggle" />
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1.5dp"
+                android:background="@color/color_border" />
+
+            <!-- Ligne de paramètre : Noms des tireurs -->
+            <LinearLayout
+                android:id="@+id/rowNames"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_names_label"
+                    android:textColor="@color/color_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/etNameRed"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_cell"
+                        android:hint="@string/hint_name_red"
+                        android:inputType="textCapWords"
+                        android:maxLines="1"
+                        android:paddingHorizontal="12dp"
+                        android:textColor="#FF3B30"
+                        android:textColorHint="#FF3B30"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etNameGreen"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_cell"
+                        android:hint="@string/hint_name_green"
+                        android:inputType="textCapWords"
+                        android:maxLines="1"
+                        android:paddingHorizontal="12dp"
+                        android:textColor="#1B8A3D"
+                        android:textColorHint="#1B8A3D"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </LinearLayout>
 
         </LinearLayout>
 
-        <!-- Les prochains paramètres viendront s'ajouter ici, une ligne en dessous de l'autre -->
-
-    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

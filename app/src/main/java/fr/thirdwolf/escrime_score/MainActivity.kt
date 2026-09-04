@@ -61,6 +61,9 @@ class MainActivity : AppCompatActivity() {
         private const val KEY_CURRENT_PERIOD = "currentPeriod"
         private const val KEY_WEAPON = "weapon"
         private const val KEY_PERIOD_SNAPSHOTS = "periodSnapshots"
+        private const val KEY_NAME_RED = "name_red"
+        private const val KEY_NAME_GREEN = "name_green"
+        private const val KEY_SOUND_ENABLED = "sound_vibration_enabled"
     }
 
     private data class PeriodSnapshot(
@@ -103,6 +106,10 @@ class MainActivity : AppCompatActivity() {
     // Weapon
     private var currentWeapon = "foil"
 
+    // Fencer names (custom, tied to color, not to side)
+    private var nameRed = ""
+    private var nameGreen = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -138,7 +145,10 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         currentWeapon = prefs.getString(KEY_WEAPON, currentWeapon) ?: currentWeapon
+        nameRed = prefs.getString(KEY_NAME_RED, "") ?: ""
+        nameGreen = prefs.getString(KEY_NAME_GREEN, "") ?: ""
         applyWeaponRules()
+        applySideColors()
     }
 
     // Save / restore
@@ -164,6 +174,8 @@ class MainActivity : AppCompatActivity() {
         currentPeriod = prefs.getInt(KEY_CURRENT_PERIOD, 1)
         deserializeSnapshots(prefs.getString(KEY_PERIOD_SNAPSHOTS, "") ?: "")
         currentWeapon = prefs.getString(KEY_WEAPON, currentWeapon) ?: currentWeapon
+        nameRed = prefs.getString(KEY_NAME_RED, "") ?: ""
+        nameGreen = prefs.getString(KEY_NAME_GREEN, "") ?: ""
     }
 
     private fun saveState() {
@@ -186,6 +198,8 @@ class MainActivity : AppCompatActivity() {
             .putInt(KEY_CURRENT_PERIOD, currentPeriod)
             .putString(KEY_PERIOD_SNAPSHOTS, serializeSnapshots())
             .putString(KEY_WEAPON, currentWeapon)
+            .putString(KEY_NAME_RED, nameRed)
+            .putString(KEY_NAME_GREEN, nameGreen)
             .apply()
     }
 
@@ -215,8 +229,39 @@ class MainActivity : AppCompatActivity() {
                 timeLeftMillis = 0
                 updateTimerText()
                 stopTimer()
+                playEndOfTimeAlert()
             }
         }.start()
+    }
+
+    private fun playEndOfTimeAlert() {
+        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        if (!prefs.getBoolean(KEY_SOUND_ENABLED, true)) return
+
+        try {
+            val toneGenerator = android.media.ToneGenerator(
+                android.media.AudioManager.STREAM_ALARM,
+                android.media.ToneGenerator.MAX_VOLUME
+            )
+            toneGenerator.startTone(android.media.ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 800)
+            android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                toneGenerator.release()
+            }, 900)
+        } catch (_: Exception) {
+            // Ignore: absence de sortie audio ne doit pas bloquer l'app
+        }
+
+        val vibrator = getSystemService(Context.VIBRATOR_SERVICE) as? android.os.Vibrator
+        if (vibrator != null && vibrator.hasVibrator()) {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                vibrator.vibrate(
+                    android.os.VibrationEffect.createOneShot(600, android.os.VibrationEffect.DEFAULT_AMPLITUDE)
+                )
+            } else {
+                @Suppress("DEPRECATION")
+                vibrator.vibrate(600)
+            }
+        }
     }
 
     private fun stopTimer() {
@@ -287,7 +332,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updatePriorityViews() {
-        val defaultColor = "#616161".toColorInt()
+        val defaultColor = androidx.core.content.ContextCompat.getColor(this, R.color.color_text_muted)
         val redColor = "#FF3B30".toColorInt()
         val greenColor = "#1B8A3D".toColorInt()
 
@@ -339,8 +384,11 @@ class MainActivity : AppCompatActivity() {
         val redColor = "#FF3B30".toColorInt()
         val greenColor = "#1B8A3D".toColorInt()
 
-        binding.tvLabelLeft.text = getString(if (isRedOnLeft) R.string.label_left else R.string.label_right)
-        binding.tvLabelRight.text = getString(if (isRedOnLeft) R.string.label_right else R.string.label_left)
+        val redName = nameRed.ifBlank { getString(R.string.label_left) }
+        val greenName = nameGreen.ifBlank { getString(R.string.label_right) }
+
+        binding.tvLabelLeft.text = if (isRedOnLeft) redName else greenName
+        binding.tvLabelRight.text = if (isRedOnLeft) greenName else redName
 
         binding.tvScoreLeft.setTextColor(if (isRedOnLeft) redColor else greenColor)
         binding.tvScoreRight.setTextColor(if (isRedOnLeft) greenColor else redColor)

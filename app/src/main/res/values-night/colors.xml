@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 ThirdWolf
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<resources>
+    <!-- Couleurs thématisées (mode sombre) -->
+    <color name="color_bg">#121212</color>
+    <color name="color_surface">#1E1E1E</color>
+    <color name="color_border">#E0E0E0</color>
+    <color name="color_text_primary">#F5F5F5</color>
+    <color name="color_text_secondary">#CCCCCC</color>
+    <color name="color_text_muted">#B0B0B0</color>
+    <color name="color_outline_soft">#9E9E9E</color>
+    <color name="color_arrow_default_bg">#3A3A3A</color>
+</resources>

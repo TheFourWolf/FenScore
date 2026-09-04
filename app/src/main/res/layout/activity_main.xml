@@ -21,7 +21,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#EDEDED"
+    android:background="@color/color_bg"
     tools:context=".MainActivity">
 
     <TextView
@@ -33,7 +33,7 @@
         android:background="@drawable/bg_circle_outline"
         android:gravity="center"
         android:text="@string/icon_not_implemented"
-        android:textColor="#555555"
+        android:textColor="@color/color_text_secondary"
         android:textSize="20sp"
         android:textStyle="bold"
         android:clickable="true"
@@ -54,7 +54,7 @@
         android:foreground="?attr/selectableItemBackground"
         android:gravity="center"
         android:text="@string/period_default"
-        android:textColor="#000000"
+        android:textColor="@color/color_text_primary"
         android:textStyle="bold"
         android:textSize="16sp"
         android:padding="14dp"
@@ -72,7 +72,7 @@
         android:background="@drawable/bg_circle_outline"
         android:gravity="center"
         android:text="@string/icon_menu"
-        android:textColor="#555555"
+        android:textColor="@color/color_text_secondary"
         android:textSize="22sp"
         android:textStyle="bold"
         android:clickable="true"
@@ -90,7 +90,7 @@
         android:gravity="center"
         android:padding="16dp"
         android:text="@string/timer_default"
-        android:textColor="#000000"
+        android:textColor="@color/color_text_primary"
         android:textSize="64sp"
         android:textStyle="bold"
         app:layout_constraintTop_toBottomOf="@id/tvPeriod"
@@ -149,7 +149,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/label_left"
-                    android:textColor="#000000"
+                    android:textColor="@color/color_text_primary"
                     android:textSize="22sp"
                     android:textStyle="bold" />
 
@@ -207,7 +207,7 @@
                     android:minHeight="48dp"
                     android:padding="6dp"
                     android:text="@string/priority_left"
-                    android:textColor="#616161"
+                    android:textColor="@color/color_text_muted"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -244,7 +244,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/label_right"
-                    android:textColor="#000000"
+                    android:textColor="@color/color_text_primary"
                     android:textSize="22sp"
                     android:textStyle="bold" />
 
@@ -302,7 +302,7 @@
                     android:minHeight="48dp"
                     android:padding="6dp"
                     android:text="@string/priority_right"
-                    android:textColor="#616161"
+                    android:textColor="@color/color_text_muted"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -371,7 +371,7 @@
                 android:paddingHorizontal="10dp"
                 android:text="@string/double_touch"
                 android:textAllCaps="false"
-                android:textColor="#000000"
+                android:textColor="@color/color_text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:visibility="invisible" />
