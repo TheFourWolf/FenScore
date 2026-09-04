@@ -164,32 +164,32 @@
 
                     <View
                         android:id="@+id/cardLeftWhite"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:background="@drawable/bg_priority_box"
                         android:visibility="invisible" />
 
                     <View
                         android:id="@+id/cardLeftYellow"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="4dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
                         android:background="#FFEB3B"
                         android:visibility="invisible" />
 
                     <View
                         android:id="@+id/cardLeftRed"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="4dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
                         android:background="#F44336"
                         android:visibility="invisible" />
 
                     <View
                         android:id="@+id/cardLeftBlack"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="4dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
                         android:background="#000000"
                         android:visibility="invisible" />
                 </LinearLayout>
@@ -259,32 +259,32 @@
 
                     <View
                         android:id="@+id/cardRightWhite"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:background="@drawable/bg_priority_box"
                         android:visibility="invisible" />
 
                     <View
                         android:id="@+id/cardRightYellow"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="4dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
                         android:background="#FFEB3B"
                         android:visibility="invisible" />
 
                     <View
                         android:id="@+id/cardRightRed"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="4dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
                         android:background="#F44336"
                         android:visibility="invisible" />
 
                     <View
                         android:id="@+id/cardRightBlack"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="4dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="6dp"
                         android:background="#000000"
                         android:visibility="invisible" />
                 </LinearLayout>
