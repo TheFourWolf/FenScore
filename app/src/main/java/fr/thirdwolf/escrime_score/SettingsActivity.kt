@@ -58,6 +58,9 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         binding.btnBackSettings.setOnClickListener { finish() }
+        binding.rowAbout.setOnClickListener {
+            startActivity(android.content.Intent(this, AboutActivity::class.java))
+        }
 
         setupWeaponSetting()
         setupThemeSetting()

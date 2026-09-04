@@ -33,7 +33,7 @@
     <string name="cd_remove_left">Retirer un point, gauche</string>
     <string name="cd_add_right">Ajouter un point, droite</string>
     <string name="cd_remove_right">Retirer un point, droite</string>
-    <string name="reset_score">Reset\nScore</string>
+    <string name="reset_score">Remise\nà 0</string>
     <string name="reset_all">Reset\nglobal</string>
     <string name="cd_min_tens_up">Augmenter les dizaines de minutes</string>
     <string name="cd_min_tens_down">Diminuer les dizaines de minutes</string>
@@ -65,4 +65,15 @@
     <string name="settings_names_label">Noms des tireurs</string>
     <string name="hint_name_red">Rouge</string>
     <string name="hint_name_green">Vert</string>
+    <string name="settings_about_label">À propos</string>
+    <string name="cd_about">Ouvrir l\'écran à propos</string>
+    <string name="about_title">À propos</string>
+    <string name="about_version_format">Version %1$s</string>
+    <string name="about_description">Une feuille de match d\'escrime simple et hors-ligne : chronomètre, score, priorité, cartons et réglages de match.</string>
+    <string name="about_credits_title">Crédits</string>
+    <string name="about_credits_body">Développé par ThirdWolf.</string>
+    <string name="about_license_title">Licence</string>
+    <string name="about_license_body">Cette application est distribuée sous licence Apache License, version 2.0. Vous pouvez en obtenir une copie à l\'adresse http://www.apache.org/licenses/LICENSE-2.0. Sauf disposition légale contraire ou accord écrit, le logiciel distribué sous cette licence est fourni « EN L\'ÉTAT », SANS GARANTIE NI CONDITION D\'AUCUNE SORTE, explicite ou implicite. Voir la licence pour les autorisations et limitations spécifiques.</string>
+    <string name="about_legal_title">Mentions légales / Confidentialité</string>
+    <string name="about_legal_body">Escrime Score ne collecte, ne transmet et ne partage aucune donnée personnelle. Tous les réglages et données de match (scores, noms des tireurs, préférences) sont stockés uniquement sur votre appareil. L\'application ne nécessite aucune connexion internet et ne demande aucune permission réseau.</string>
 </resources>
