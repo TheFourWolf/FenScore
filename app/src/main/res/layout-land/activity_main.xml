@@ -160,8 +160,8 @@
 
             <TextView
                 android:id="@+id/tvPriorityLeft"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="137dp"
+                android:layout_height="46dp"
                 android:layout_marginTop="6dp"
                 android:background="?attr/selectableItemBackground"
                 android:clickable="true"
@@ -250,19 +250,19 @@
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnStartStop"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="104dp"
+                android:layout_marginTop="8dp"
                 android:background="@drawable/bg_start_green"
                 android:text="@string/btn_start"
                 android:textAllCaps="false"
                 android:textColor="#000000"
-                android:textSize="16sp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnDoubleTouch"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
+                android:layout_width="176dp"
+                android:layout_height="67dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/bg_cell"
                 android:minWidth="100dp"
@@ -337,8 +337,8 @@
 
             <TextView
                 android:id="@+id/tvPriorityRight"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="138dp"
+                android:layout_height="45dp"
                 android:layout_marginTop="6dp"
                 android:background="?attr/selectableItemBackground"
                 android:clickable="true"
