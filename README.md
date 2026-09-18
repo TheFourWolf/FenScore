@@ -9,15 +9,14 @@ The goal is to provide a simple, fast, and reliable tool to help manage fencing 
 - Score tracking for both fencers
 - Interface designed for quick use during a bout
 - Clear display of essential information for the referee
+- All fencing weapons
 
 The project is developed in **Kotlin** for **Android** and is intended to remain open source, allowing continuous improvement and contributions from the fencing community.
 
 ## Future Improvements
 Planned improvements for future versions include:
-- Support for all fencing weapons
 - Support for team competitions
 - Export and sharing of match results
-- iOS version support
 
 ## Installation
 
