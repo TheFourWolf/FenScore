@@ -15,7 +15,7 @@
   -->
 
 <resources>
-    <string name="app_name" translatable="false">escrime_score</string>
+    <string name="app_name" translatable="false">FenScore</string>
     <string name="icon_weapon" translatable="false">⚔</string>
     <string name="icon_menu" translatable="false">⋮</string>
     <string name="period_default">Period</string>
