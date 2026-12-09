@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-package fr.thirdwolf.escrime_score
+package fr.thirdwolf.FenScore
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.graphics.toColorInt
-import fr.thirdwolf.escrime_score.databinding.ActivityCardConfirmationBinding
+import fr.thirdwolf.FenScore.databinding.ActivityCardConfirmationBinding
 
 class CardConfirmationActivity : AppCompatActivity() {
 

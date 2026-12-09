@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package fr.thirdwolf.escrime_score
+package fr.thirdwolf.FenScore
 
 import android.content.Context
 import android.content.Intent
@@ -29,10 +29,10 @@ import androidx.core.graphics.toColorInt
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.bottomsheet.BottomSheetDialog
-import fr.thirdwolf.escrime_score.databinding.ActivityMainBinding
-import fr.thirdwolf.escrime_score.databinding.BottomSheetMenuBinding
-import fr.thirdwolf.escrime_score.databinding.DialogPeriodBinding
-import fr.thirdwolf.escrime_score.databinding.DialogPourQuiBinding
+import fr.thirdwolf.FenScore.databinding.ActivityMainBinding
+import fr.thirdwolf.FenScore.databinding.BottomSheetMenuBinding
+import fr.thirdwolf.FenScore.databinding.DialogPeriodBinding
+import fr.thirdwolf.FenScore.databinding.DialogPourQuiBinding
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Locale

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package fr.thirdwolf.escrime_score
+package fr.thirdwolf.FenScore
 
 import android.app.Application
 import android.content.Context

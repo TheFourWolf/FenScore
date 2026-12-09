@@ -38,5 +38,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "escrime_score"
+rootProject.name = "FenScore"
 include(":app")

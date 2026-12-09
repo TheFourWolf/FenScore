@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package fr.thirdwolf.escrime_score
+package fr.thirdwolf.FenScore
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import fr.thirdwolf.escrime_score.databinding.AboutBinding
+import fr.thirdwolf.FenScore.databinding.AboutBinding
 
 class AboutActivity : AppCompatActivity() {
 

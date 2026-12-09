@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package fr.thirdwolf.escrime_score
+package fr.thirdwolf.FenScore
 
 import android.content.Context
 import android.os.Bundle
@@ -29,7 +29,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import fr.thirdwolf.escrime_score.databinding.SettingsBinding
+import fr.thirdwolf.FenScore.databinding.SettingsBinding
 
 class SettingsActivity : AppCompatActivity() {
 

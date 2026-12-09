@@ -19,7 +19,7 @@ plugins {
 }
 
 android {
-    namespace = "fr.thirdwolf.escrime_score"
+    namespace = "fr.thirdwolf.FenScore"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
