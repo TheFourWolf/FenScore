@@ -134,11 +134,18 @@ class MainActivity : AppCompatActivity() {
         setupDoubleTouch()
         applyWeaponRules()
         setupHeaderNotImplemented()
+        binding.btnNotImplemented.visibility =
+            if (BuildConfig.DEBUG) View.VISIBLE else View.GONE
     }
 
     override fun onPause() {
         super.onPause()
         saveState()
+    }
+
+    override fun onDestroy() {
+        countDownTimer?.cancel()
+        super.onDestroy()
     }
 
     override fun onResume() {

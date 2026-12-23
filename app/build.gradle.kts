@@ -27,7 +27,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "fr.thirdwolf.escrime_score"
+        applicationId = "fr.thirdwolf.FenScore"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -45,6 +45,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
